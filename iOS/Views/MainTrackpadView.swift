@@ -3,6 +3,7 @@ import SwiftUI
 struct MainTrackpadView: View {
     @Bindable var viewModel: PocketPointerViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
@@ -25,15 +26,16 @@ struct MainTrackpadView: View {
 
                 if isLandscape && viewModel.isKeyboardVisible {
                     HStack(spacing: 10) {
-                        VStack(spacing: 8) {
+                        VStack(spacing: 6) {
                             trackpadContainer
                             MouseButtonsBar(viewModel: viewModel)
                         }
-                        .frame(maxWidth: 300)
+                        .frame(maxWidth: horizontalSizeClass == .regular ? 280 : 230, maxHeight: .infinity)
 
                         VirtualKeyboardView(viewModel: viewModel, keyboard: viewModel.keyboard)
-                            .frame(maxWidth: .infinity)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .transition(.opacity)
                 } else {
                     trackpadContainer
@@ -48,7 +50,7 @@ struct MainTrackpadView: View {
             }
             .padding(.horizontal, isLandscape ? 12 : 14)
             .padding(.top, isLandscape ? 4 : 6)
-            .padding(.bottom, isLandscape ? 6 : 10)
+            .padding(.bottom, isLandscape ? 4 : 10)
         }
         .onAppear {
             viewModel.onAppear()

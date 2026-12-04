@@ -4,46 +4,122 @@ struct VirtualKeyboardView: View {
     @Bindable var viewModel: PocketPointerViewModel
     @Bindable var keyboard: KeyboardController
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var textBuffer: String = ""
     @State private var sendReturnWithText: Bool = false
     @FocusState private var isTextFieldFocused: Bool
 
-    private var isPadLayout: Bool {
-        horizontalSizeClass == .regular
+    private struct KeyboardMetrics {
+        let isPad: Bool
+        let isCompactLandscape: Bool
+        let numberKeyHeight: CGFloat
+        let mainKeyHeight: CGFloat
+        let actionKeyHeight: CGFloat
+        let arrowKeyHeight: CGFloat
+        let keySpacing: CGFloat
+        let rowSpacing: CGFloat
+        let sectionSpacing: CGFloat
+        let horizontalPadding: CGFloat
+        let verticalPadding: CGFloat
+        let keyFontSize: CGFloat
+        let modifierFontSize: CGFloat
+        let utilityVerticalPadding: CGFloat
     }
 
-    private var numberKeyHeight: CGFloat { isPadLayout ? 54 : 36 }
-    private var mainKeyHeight: CGFloat { isPadLayout ? 64 : 40 }
-    private var actionKeyHeight: CGFloat { isPadLayout ? 58 : 40 }
-    private var arrowKeyHeight: CGFloat { isPadLayout ? 48 : 34 }
-    private var keySpacing: CGFloat { isPadLayout ? 8 : 4 }
-    private var keyFontSize: CGFloat { isPadLayout ? 22 : 16 }
-    private var modifierFontSize: CGFloat { isPadLayout ? 20 : 16 }
+    private var isPadLayout: Bool {
+        horizontalSizeClass == .regular && verticalSizeClass == .regular
+    }
+
+    private var isCompactLandscape: Bool {
+        verticalSizeClass == .compact
+    }
+
+    private func metrics(forAvailableHeight availableHeight: CGFloat? = nil) -> KeyboardMetrics {
+        if isPadLayout {
+            return KeyboardMetrics(
+                isPad: true,
+                isCompactLandscape: false,
+                numberKeyHeight: 54,
+                mainKeyHeight: 64,
+                actionKeyHeight: 58,
+                arrowKeyHeight: 48,
+                keySpacing: 8,
+                rowSpacing: 8,
+                sectionSpacing: 7,
+                horizontalPadding: 14,
+                verticalPadding: 14,
+                keyFontSize: 22,
+                modifierFontSize: 20,
+                utilityVerticalPadding: 7
+            )
+        }
+
+        if isCompactLandscape {
+            let verticalPadding: CGFloat = 6
+            let sectionSpacing: CGFloat = 4
+            let rowSpacing: CGFloat = 4
+            let utilityVerticalPadding: CGFloat = 4
+            // Chrome overhead: top/bottom padding (12) + modeHeader (~26) + utilityStrip (~22)
+            // + outer VStack gaps (12) + keyRows gaps (12) + bottomAction gap (4) = 88pt
+            let chromeHeight: CGFloat = 88
+            let usableForRows = max(145, (availableHeight ?? 300) - chromeHeight)
+            // 4 full-height rows (3 letter/symbol rows + action row) + 2 slightly shorter rows (numbers + arrows)
+            let unit = usableForRows / 5.65
+            let mainHeight = min(40, max(25, floor(unit)))
+            let smallHeight = min(34, max(22, floor(unit * 0.82)))
+            let keyFont: CGFloat = mainHeight <= 29 ? 14 : 15
+
+            return KeyboardMetrics(
+                isPad: false,
+                isCompactLandscape: true,
+                numberKeyHeight: smallHeight,
+                mainKeyHeight: mainHeight,
+                actionKeyHeight: mainHeight,
+                arrowKeyHeight: smallHeight,
+                keySpacing: 4,
+                rowSpacing: rowSpacing,
+                sectionSpacing: sectionSpacing,
+                horizontalPadding: 8,
+                verticalPadding: verticalPadding,
+                keyFontSize: keyFont,
+                modifierFontSize: keyFont,
+                utilityVerticalPadding: utilityVerticalPadding
+            )
+        }
+
+        return KeyboardMetrics(
+            isPad: false,
+            isCompactLandscape: false,
+            numberKeyHeight: 36,
+            mainKeyHeight: 40,
+            actionKeyHeight: 40,
+            arrowKeyHeight: 34,
+            keySpacing: 4,
+            rowSpacing: 6,
+            sectionSpacing: 7,
+            horizontalPadding: 8,
+            verticalPadding: 10,
+            keyFontSize: 16,
+            modifierFontSize: 16,
+            utilityVerticalPadding: 7
+        )
+    }
 
     private var isShiftActive: Bool {
         keyboard.state(for: .shift) != .inactive
     }
 
     var body: some View {
-        VStack(spacing: 7) {
-            modeHeaderBar
-
-            if keyboard.inputMode == .keyEvents {
-                utilityStripBar
-                keyRowsSection
-                bottomActionRow
+        Group {
+            if isCompactLandscape {
+                GeometryReader { geometry in
+                    keyboardCard(metrics: metrics(forAvailableHeight: geometry.size.height))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                }
             } else {
-                textEntryModePanel
+                keyboardCard(metrics: metrics())
             }
         }
-        .padding(.horizontal, isPadLayout ? 14 : 8)
-        .padding(.vertical, isPadLayout ? 14 : 10)
-        .frame(maxWidth: .infinity)
-        .background(Color(.secondarySystemBackground).opacity(0.95), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
-        )
         .onChange(of: keyboard.inputMode) { _, newMode in
             if newMode == .textEntry {
                 keyboard.releaseAllModifiers()
@@ -54,9 +130,31 @@ struct VirtualKeyboardView: View {
         }
     }
 
+    private func keyboardCard(metrics: KeyboardMetrics) -> some View {
+        VStack(spacing: metrics.sectionSpacing) {
+            modeHeaderBar(metrics: metrics)
+
+            if keyboard.inputMode == .keyEvents {
+                utilityStripBar(metrics: metrics)
+                keyRowsSection(metrics: metrics)
+                bottomActionRow(metrics: metrics)
+            } else {
+                textEntryModePanel
+            }
+        }
+        .padding(.horizontal, metrics.horizontalPadding)
+        .padding(.vertical, metrics.verticalPadding)
+        .frame(maxWidth: .infinity)
+        .background(Color(.secondarySystemBackground).opacity(0.95), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+        )
+    }
+
     // MARK: - Mode Switcher & Modifier Status
 
-    private var modeHeaderBar: some View {
+    private func modeHeaderBar(metrics: KeyboardMetrics) -> some View {
         HStack(spacing: 8) {
             Picker("Input Mode", selection: $keyboard.inputMode) {
                 ForEach(KeyboardInputMode.allCases) { mode in
@@ -64,7 +162,8 @@ struct VirtualKeyboardView: View {
                 }
             }
             .pickerStyle(.segmented)
-            .frame(maxWidth: 210)
+            .controlSize(metrics.isCompactLandscape ? .small : .regular)
+            .frame(maxWidth: metrics.isCompactLandscape ? 185 : 210)
 
             Spacer()
 
@@ -82,7 +181,7 @@ struct VirtualKeyboardView: View {
                         }
                         .foregroundStyle(.white)
                         .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
+                        .padding(.vertical, metrics.isCompactLandscape ? 3 : 4)
                         .background(Color.accentColor, in: Capsule())
                     }
                     .buttonStyle(.plain)
@@ -107,7 +206,7 @@ struct VirtualKeyboardView: View {
                         }
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 9)
-                        .padding(.vertical, 5)
+                        .padding(.vertical, metrics.isCompactLandscape ? 4 : 5)
                         .background(Color(.tertiarySystemFill), in: Capsule())
                     }
                 }
@@ -123,7 +222,7 @@ struct VirtualKeyboardView: View {
                 Image(systemName: "chevron.down")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 28, height: 28)
+                    .frame(width: metrics.isCompactLandscape ? 24 : 28, height: metrics.isCompactLandscape ? 24 : 28)
                     .background(Color(.tertiarySystemFill), in: Circle())
             }
             .buttonStyle(.plain)
@@ -133,7 +232,7 @@ struct VirtualKeyboardView: View {
 
     // MARK: - Utility Bar (Shortcuts / F1–F12 / Navigation)
 
-    private var utilityStripBar: some View {
+    private func utilityStripBar(metrics: KeyboardMetrics) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
                 switch keyboard.utilityStrip {
@@ -150,8 +249,8 @@ struct VirtualKeyboardView: View {
                             Text(shortcut.label)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.primary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
+                                .padding(.horizontal, metrics.isCompactLandscape ? 8 : 10)
+                                .padding(.vertical, metrics.utilityVerticalPadding)
                                 .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -166,8 +265,8 @@ struct VirtualKeyboardView: View {
                             Text(spec.label)
                                 .font(.caption.monospaced().weight(.semibold))
                                 .foregroundStyle(.primary)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 7)
+                                .padding(.horizontal, metrics.isCompactLandscape ? 8 : 10)
+                                .padding(.vertical, metrics.utilityVerticalPadding)
                                 .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -182,8 +281,8 @@ struct VirtualKeyboardView: View {
                             Text(spec.label)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.primary)
-                                .padding(.horizontal, 11)
-                                .padding(.vertical, 7)
+                                .padding(.horizontal, metrics.isCompactLandscape ? 9 : 11)
+                                .padding(.vertical, metrics.utilityVerticalPadding)
                                 .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -196,49 +295,49 @@ struct VirtualKeyboardView: View {
 
     // MARK: - Main Key Grid (Numbers + Letters or Symbols)
 
-    private var keyRowsSection: some View {
-        VStack(spacing: isPadLayout ? 8 : 6) {
+    private func keyRowsSection(metrics: KeyboardMetrics) -> some View {
+        VStack(spacing: metrics.rowSpacing) {
             // Number row always accessible for Mac shortcuts and numeric entry
-            HStack(spacing: keySpacing) {
+            HStack(spacing: metrics.keySpacing) {
                 ForEach(KeyboardLayoutCatalog.numberRow(for: viewModel.settings.keyboardLayout)) { spec in
-                    keyButton(for: spec, height: numberKeyHeight)
+                    keyButton(for: spec, height: metrics.numberKeyHeight, metrics: metrics)
                 }
             }
 
             if keyboard.isSymbolsLayerActive {
                 ForEach(Array(KeyboardLayoutCatalog.symbolRows(for: viewModel.settings.keyboardLayout).enumerated()), id: \.offset) { _, row in
-                    HStack(spacing: keySpacing) {
+                    HStack(spacing: metrics.keySpacing) {
                         ForEach(row) { spec in
-                            keyButton(for: spec, height: mainKeyHeight)
+                            keyButton(for: spec, height: metrics.mainKeyHeight, metrics: metrics)
                         }
                     }
                 }
             } else {
                 let rows = KeyboardLayoutCatalog.letterRows(for: viewModel.settings.keyboardLayout)
                 // Row 1 (QWERTYUIOP)
-                HStack(spacing: keySpacing) {
+                HStack(spacing: metrics.keySpacing) {
                     ForEach(rows[0]) { spec in
-                        keyButton(for: spec, height: mainKeyHeight)
+                        keyButton(for: spec, height: metrics.mainKeyHeight, metrics: metrics)
                     }
                 }
 
                 // Row 2 (ASDFGHJKL)
-                HStack(spacing: keySpacing) {
+                HStack(spacing: metrics.keySpacing) {
                     ForEach(rows[1]) { spec in
-                        keyButton(for: spec, height: mainKeyHeight)
+                        keyButton(for: spec, height: metrics.mainKeyHeight, metrics: metrics)
                     }
                 }
-                .padding(.horizontal, rows[1].count < 10 ? (isPadLayout ? 26 : 14) : 0)
+                .padding(.horizontal, rows[1].count < 10 ? (metrics.isPad ? 26 : 14) : 0)
 
                 // Row 3 (Shift + ZXCVBNM + Delete)
-                HStack(spacing: keySpacing) {
+                HStack(spacing: metrics.keySpacing) {
                     ModifierKeyButton(
                         symbol: "⇧",
                         label: nil,
                         state: keyboard.state(for: .shift),
-                        width: isPadLayout ? 96 : 44,
-                        height: mainKeyHeight,
-                        fontSize: modifierFontSize,
+                        width: metrics.isPad ? 96 : 44,
+                        height: metrics.mainKeyHeight,
+                        fontSize: metrics.modifierFontSize,
                         onTap: {
                             let newState = keyboard.tapModifier(.shift)
                             if newState == .locked {
@@ -254,14 +353,14 @@ struct VirtualKeyboardView: View {
                     )
 
                     ForEach(rows[2]) { spec in
-                        keyButton(for: spec, height: mainKeyHeight)
+                        keyButton(for: spec, height: metrics.mainKeyHeight, metrics: metrics)
                     }
 
                     RepeatableKeyButton(
                         systemImage: "delete.left",
-                        width: isPadLayout ? 96 : 44,
-                        height: mainKeyHeight,
-                        iconSize: isPadLayout ? 20 : 15,
+                        width: metrics.isPad ? 96 : 44,
+                        height: metrics.mainKeyHeight,
+                        iconSize: metrics.isPad ? 20 : 15,
                         repeatEnabled: viewModel.settings.keyRepeatEnabled,
                         onTrigger: {
                             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
@@ -275,25 +374,25 @@ struct VirtualKeyboardView: View {
 
     // MARK: - Bottom Modifier, Space, Return & Arrow Cluster
 
-    private var bottomActionRow: some View {
-        VStack(spacing: isPadLayout ? 8 : 6) {
-            HStack(spacing: isPadLayout ? 7 : 5) {
+    private func bottomActionRow(metrics: KeyboardMetrics) -> some View {
+        VStack(spacing: metrics.rowSpacing) {
+            HStack(spacing: metrics.isPad ? 7 : 5) {
                 // Symbols / ABC layer toggle
                 Button {
                     viewModel.haptics.selectionTick(enabled: viewModel.settings.keyboardHapticsEnabled)
                     keyboard.isSymbolsLayerActive.toggle()
                 } label: {
                     Text(keyboard.isSymbolsLayerActive ? "ABC" : "#+=")
-                        .font(.system(size: isPadLayout ? 16 : 12, weight: .semibold))
+                        .font(.system(size: metrics.isPad ? 16 : 12, weight: .semibold))
                         .foregroundStyle(.primary)
-                        .frame(width: isPadLayout ? 86 : 42, height: actionKeyHeight)
+                        .frame(width: metrics.isPad ? 86 : 42, height: metrics.actionKeyHeight)
                         .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
 
-                modifierButton(symbol: "⌃", modifier: .control, width: isPadLayout ? 76 : 38)
-                modifierButton(symbol: "⌥", modifier: .option, width: isPadLayout ? 76 : 38)
-                modifierButton(symbol: "⌘", modifier: .command, width: isPadLayout ? 86 : 42)
+                modifierButton(symbol: "⌃", modifier: .control, width: metrics.isPad ? 76 : 38, metrics: metrics)
+                modifierButton(symbol: "⌥", modifier: .option, width: metrics.isPad ? 76 : 38, metrics: metrics)
+                modifierButton(symbol: "⌘", modifier: .command, width: metrics.isPad ? 86 : 42, metrics: metrics)
 
                 // Space bar
                 Button {
@@ -301,10 +400,10 @@ struct VirtualKeyboardView: View {
                     keyboard.tapKey(.space)
                 } label: {
                     Text("space")
-                        .font(.system(size: isPadLayout ? 18 : 15, weight: .medium))
+                        .font(.system(size: metrics.isPad ? 18 : 14, weight: .medium))
                         .foregroundStyle(.primary)
                         .frame(maxWidth: .infinity)
-                        .frame(height: actionKeyHeight)
+                        .frame(height: metrics.actionKeyHeight)
                         .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -315,9 +414,9 @@ struct VirtualKeyboardView: View {
                     keyboard.tapKey(.returnKey)
                 } label: {
                     Image(systemName: "return")
-                        .font(.system(size: isPadLayout ? 20 : 15, weight: .semibold))
+                        .font(.system(size: metrics.isPad ? 20 : 15, weight: .semibold))
                         .foregroundStyle(.white)
-                        .frame(width: isPadLayout ? 118 : 56, height: actionKeyHeight)
+                        .frame(width: metrics.isPad ? 118 : 56, height: metrics.actionKeyHeight)
                         .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -332,8 +431,8 @@ struct VirtualKeyboardView: View {
                     Label("Tab", systemImage: "arrow.right.to.line")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.primary)
-                        .padding(.horizontal, isPadLayout ? 14 : 10)
-                        .frame(height: arrowKeyHeight)
+                        .padding(.horizontal, metrics.isPad ? 14 : 10)
+                        .frame(height: metrics.arrowKeyHeight)
                         .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -341,8 +440,8 @@ struct VirtualKeyboardView: View {
                 if keyboard.isSymbolsLayerActive {
                     RepeatableKeyButton(
                         systemImage: "delete.left",
-                        width: isPadLayout ? 58 : 44,
-                        height: arrowKeyHeight,
+                        width: metrics.isPad ? 58 : 44,
+                        height: metrics.arrowKeyHeight,
                         repeatEnabled: viewModel.settings.keyRepeatEnabled,
                         onTrigger: {
                             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
@@ -353,11 +452,11 @@ struct VirtualKeyboardView: View {
 
                 Spacer()
 
-                HStack(spacing: isPadLayout ? 6 : 5) {
+                HStack(spacing: metrics.isPad ? 6 : 5) {
                     RepeatableKeyButton(
                         systemImage: "chevron.left",
-                        width: isPadLayout ? 54 : 42,
-                        height: arrowKeyHeight,
+                        width: metrics.isPad ? 54 : 42,
+                        height: metrics.arrowKeyHeight,
                         repeatEnabled: viewModel.settings.keyRepeatEnabled,
                         onTrigger: {
                             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
@@ -366,8 +465,8 @@ struct VirtualKeyboardView: View {
                     )
                     RepeatableKeyButton(
                         systemImage: "chevron.up",
-                        width: isPadLayout ? 54 : 42,
-                        height: arrowKeyHeight,
+                        width: metrics.isPad ? 54 : 42,
+                        height: metrics.arrowKeyHeight,
                         repeatEnabled: viewModel.settings.keyRepeatEnabled,
                         onTrigger: {
                             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
@@ -376,8 +475,8 @@ struct VirtualKeyboardView: View {
                     )
                     RepeatableKeyButton(
                         systemImage: "chevron.down",
-                        width: isPadLayout ? 54 : 42,
-                        height: arrowKeyHeight,
+                        width: metrics.isPad ? 54 : 42,
+                        height: metrics.arrowKeyHeight,
                         repeatEnabled: viewModel.settings.keyRepeatEnabled,
                         onTrigger: {
                             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
@@ -386,8 +485,8 @@ struct VirtualKeyboardView: View {
                     )
                     RepeatableKeyButton(
                         systemImage: "chevron.right",
-                        width: isPadLayout ? 54 : 42,
-                        height: arrowKeyHeight,
+                        width: metrics.isPad ? 54 : 42,
+                        height: metrics.arrowKeyHeight,
                         repeatEnabled: viewModel.settings.keyRepeatEnabled,
                         onTrigger: {
                             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
@@ -473,34 +572,34 @@ struct VirtualKeyboardView: View {
 
     // MARK: - Key Builders
 
-    private func keyButton(for spec: VirtualKeySpec, height: CGFloat) -> some View {
+    private func keyButton(for spec: VirtualKeySpec, height: CGFloat, metrics: KeyboardMetrics) -> some View {
         let displayText = (isShiftActive ? spec.shiftedLabel : nil) ?? spec.label
         return Button {
             viewModel.haptics.keyPress(enabled: viewModel.settings.keyboardHapticsEnabled)
             keyboard.tapKey(spec.keyCode, extraModifiers: spec.extraModifiers)
         } label: {
             Text(displayText)
-                .font(.system(size: keyFontSize, weight: .medium))
+                .font(.system(size: metrics.keyFontSize, weight: .medium))
                 .foregroundStyle(.primary)
                 .frame(maxWidth: .infinity)
                 .frame(height: height)
-                .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: isPadLayout ? 10 : 8, style: .continuous))
+                .background(Color(.tertiarySystemBackground), in: RoundedRectangle(cornerRadius: metrics.isPad ? 10 : 8, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: isPadLayout ? 10 : 8, style: .continuous)
+                    RoundedRectangle(cornerRadius: metrics.isPad ? 10 : 8, style: .continuous)
                         .stroke(Color.primary.opacity(0.06), lineWidth: 0.75)
                 )
         }
         .buttonStyle(KeyCapPressStyle())
     }
 
-    private func modifierButton(symbol: String, modifier: ModifierFlags, width: CGFloat) -> some View {
+    private func modifierButton(symbol: String, modifier: ModifierFlags, width: CGFloat, metrics: KeyboardMetrics) -> some View {
         ModifierKeyButton(
             symbol: symbol,
             label: nil,
             state: keyboard.state(for: modifier),
             width: width,
-            height: actionKeyHeight,
-            fontSize: modifierFontSize,
+            height: metrics.actionKeyHeight,
+            fontSize: metrics.modifierFontSize,
             onTap: {
                 let newState = keyboard.tapModifier(modifier)
                 if newState == .locked {

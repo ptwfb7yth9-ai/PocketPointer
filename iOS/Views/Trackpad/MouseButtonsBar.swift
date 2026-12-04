@@ -3,13 +3,22 @@ import SwiftUI
 struct MouseButtonsBar: View {
     @Bindable var viewModel: PocketPointerViewModel
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    private var isPadLayout: Bool {
+        horizontalSizeClass == .regular && verticalSizeClass == .regular
+    }
+
+    private var isCompactLandscape: Bool {
+        verticalSizeClass == .compact
+    }
 
     var body: some View {
-        HStack(spacing: horizontalSizeClass == .regular ? 12 : 10) {
+        HStack(spacing: isPadLayout ? 12 : (isCompactLandscape ? 8 : 10)) {
             HoldableMouseButton(
                 title: "Left Click",
                 isHeld: viewModel.isLeftButtonHeld,
-                isCompact: viewModel.settings.trackpadStyle == .compact,
+                height: buttonHeight,
                 onDown: { viewModel.mouseButtonDown(.left) },
                 onUp: { viewModel.mouseButtonUp(.left) }
             )
@@ -18,17 +27,17 @@ struct MouseButtonsBar: View {
                 HoldableMouseButton(
                     title: "Mid",
                     isHeld: viewModel.isMiddleButtonHeld,
-                    isCompact: viewModel.settings.trackpadStyle == .compact,
+                    height: buttonHeight,
                     onDown: { viewModel.mouseButtonDown(.middle) },
                     onUp: { viewModel.mouseButtonUp(.middle) }
                 )
-                .frame(maxWidth: 74)
+                .frame(maxWidth: isCompactLandscape ? 54 : 74)
             }
 
             HoldableMouseButton(
                 title: "Right Click",
                 isHeld: viewModel.isRightButtonHeld,
-                isCompact: viewModel.settings.trackpadStyle == .compact,
+                height: buttonHeight,
                 onDown: { viewModel.mouseButtonDown(.right) },
                 onUp: { viewModel.mouseButtonUp(.right) }
             )
@@ -41,17 +50,17 @@ struct MouseButtonsBar: View {
                 }
             } label: {
                 Image(systemName: viewModel.isKeyboardVisible ? "keyboard.chevron.compact.down" : "keyboard")
-                    .font(.system(size: 19, weight: .semibold))
+                    .font(.system(size: isCompactLandscape ? 17 : 19, weight: .semibold))
                     .foregroundStyle(viewModel.isKeyboardVisible ? .white : .primary)
-                    .frame(width: 56, height: buttonHeight)
+                    .frame(width: isCompactLandscape ? 48 : 56, height: buttonHeight)
                     .background(
                         viewModel.isKeyboardVisible
                         ? AnyShapeStyle(Color.accentColor)
                         : AnyShapeStyle(Color(.secondarySystemBackground)),
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        in: RoundedRectangle(cornerRadius: isCompactLandscape ? 12 : 14, style: .continuous)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: isCompactLandscape ? 12 : 14, style: .continuous)
                             .stroke(Color.primary.opacity(0.08), lineWidth: 1)
                     )
             }
@@ -62,8 +71,11 @@ struct MouseButtonsBar: View {
     }
 
     private var buttonHeight: CGFloat {
-        if horizontalSizeClass == .regular {
+        if isPadLayout {
             return viewModel.settings.trackpadStyle == .compact ? 50 : 58
+        }
+        if isCompactLandscape {
+            return 42
         }
         return viewModel.settings.trackpadStyle == .compact ? 46 : 54
     }
@@ -73,7 +85,7 @@ struct MouseButtonsBar: View {
 private struct HoldableMouseButton: View {
     let title: String
     let isHeld: Bool
-    let isCompact: Bool
+    let height: CGFloat
     let onDown: () -> Void
     let onUp: () -> Void
 
@@ -82,15 +94,18 @@ private struct HoldableMouseButton: View {
     var body: some View {
         Text(title)
             .font(.subheadline.weight(.medium))
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .padding(.horizontal, 6)
             .foregroundStyle(isHeld ? .white : .primary)
             .frame(maxWidth: .infinity)
-            .frame(height: isCompact ? 46 : 54)
+            .frame(height: height)
             .background(
                 isHeld ? Color.accentColor.opacity(0.88) : Color(.secondarySystemBackground),
-                in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                in: RoundedRectangle(cornerRadius: height <= 44 ? 12 : 14, style: .continuous)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                RoundedRectangle(cornerRadius: height <= 44 ? 12 : 14, style: .continuous)
                     .stroke(isHeld ? Color.accentColor : Color.primary.opacity(0.08), lineWidth: 1)
             )
             .scaleEffect(isHeld ? 0.985 : 1.0)

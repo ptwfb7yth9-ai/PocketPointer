@@ -2,6 +2,11 @@ import SwiftUI
 
 struct ConnectionHeaderView: View {
     @Bindable var viewModel: PocketPointerViewModel
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    private var isCompactLandscape: Bool {
+        verticalSizeClass == .compact
+    }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -61,16 +66,16 @@ struct ConnectionHeaderView: View {
                 viewModel.showSettingsSheet = true
             } label: {
                 Image(systemName: "gearshape.fill")
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: isCompactLandscape ? 14 : 16, weight: .medium))
                     .foregroundStyle(.secondary)
-                    .frame(width: 34, height: 34)
+                    .frame(width: isCompactLandscape ? 30 : 34, height: isCompactLandscape ? 30 : 34)
                     .background(Color(.secondarySystemFill), in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Settings")
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.vertical, isCompactLandscape ? 5 : 8)
         .background(Color(.secondarySystemBackground).opacity(0.85), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
