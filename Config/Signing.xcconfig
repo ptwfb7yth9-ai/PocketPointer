@@ -1,0 +1,10 @@
+// Shared default signing configuration (safe to commit to Git).
+// Personal Team IDs and private bundle identifiers live in the gitignored
+// LocalSigning.xcconfig file at the repository root.
+
+DEVELOPMENT_TEAM =
+POCKETPOINTER_IOS_BUNDLE_ID = com.example.pocketpointer.ios
+POCKETPOINTER_MAC_BUNDLE_ID = com.example.pocketpointer.mac
+
+// Optional local overrides (gitignored; copy LocalSigning.xcconfig.example -> LocalSigning.xcconfig)
+#include? "../LocalSigning.xcconfig"

@@ -1,0 +1,16 @@
+// PocketPointer Local Signing Configuration Template
+//
+// 1. Copy this file to `LocalSigning.xcconfig` in the repository root:
+//      cp LocalSigning.xcconfig.example LocalSigning.xcconfig
+// 2. Replace the placeholder values below with your Apple Developer Team ID
+//    (a free Personal Team works — no paid membership required) and globally
+//    unique bundle identifiers.
+// 3. `LocalSigning.xcconfig` is listed in `.gitignore` and will never be committed.
+//
+// Tip: You can find your 10-character Team ID in Xcode -> Settings -> Accounts,
+// or leave DEVELOPMENT_TEAM blank here and choose your Personal Team directly
+// in Xcode under Signing & Capabilities.
+
+DEVELOPMENT_TEAM = YOUR_APPLE_TEAM_ID
+POCKETPOINTER_IOS_BUNDLE_ID = com.yourname.pocketpointer.ios
+POCKETPOINTER_MAC_BUNDLE_ID = com.yourname.pocketpointer.mac

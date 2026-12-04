@@ -1,0 +1,1029 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		012C9E4BDDDAFCF680052B08 /* InputModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222B85EE2556073F047F1FF0 /* InputModels.swift */; };
+		128E543DB6DEB25B717D8AC1 /* PocketPointerServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2A792E38608C2AA2ACCC3E /* PocketPointerServer.swift */; };
+		1BA4050F5283AFA918B7096C /* macOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3658C95797739BE6B6D9D815 /* macOSTests.swift */; };
+		205F016047723D84E52FDCED /* MessageValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FDDD3B902A2BCAE2A05F02 /* MessageValidator.swift */; };
+		210052C182C87CE7BBA2089F /* MouseDeltaCoalescer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43F3E6580C824BA4CEF43E9 /* MouseDeltaCoalescer.swift */; };
+		26335F04C5F75F04B84F1656 /* WireMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCEDEF0514335B59450373C /* WireMessage.swift */; };
+		291230961A0EA628711D390F /* MacQuartzInputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4EBDD4D59C5391431ABA4E /* MacQuartzInputController.swift */; };
+		322AF66F865E2084592E4C67 /* KeyboardControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFC161E4957C3C36D44C3992 /* KeyboardControllerTests.swift */; };
+		39C8B7D445A9509B803F267B /* ReconnectionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 954DE4C45ACD28402F98349B /* ReconnectionPolicy.swift */; };
+		41AE504DE3B90ADD536868FA /* MacAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E04E26E09224DD3D0F450A2 /* MacAppModel.swift */; };
+		47605401897E61BB03F1FCB7 /* TrackpadGestureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE5E4399334F13C7D9DDD778 /* TrackpadGestureEngine.swift */; };
+		4D3DC276D6A5EE305C436DF6 /* WireMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCEDEF0514335B59450373C /* WireMessage.swift */; };
+		4EB237C193C5CCC59725FB12 /* PairingCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0813DC27F30361851698B5 /* PairingCrypto.swift */; };
+		5C5BFA286BE6DB331FC17C77 /* CollapsibleControlStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123E67CAA074786950EED2E6 /* CollapsibleControlStripView.swift */; };
+		5D8335572BAF12C89A122122 /* PocketPointeriOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFF1D27CB875AD1940AF51E /* PocketPointeriOSApp.swift */; };
+		638A12CC6676841F4A13FABA /* TrackpadGestureEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA99F1907675665192CC855A /* TrackpadGestureEngineTests.swift */; };
+		63F30388D81E8AEEFFABD651 /* PocketPointerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 557A564DF8BD472C0E1E5722 /* PocketPointerViewModel.swift */; };
+		688DA992E7D5A5877C02B758 /* InputCommandRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8176EA4BB3A8ED7BF4FB60B7 /* InputCommandRouter.swift */; };
+		6A8694E024B03D17EC77B887 /* AccessibilityPermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 548D522050A7B58918456B51 /* AccessibilityPermissionManager.swift */; };
+		6D8F57742D8529599538DFC5 /* LengthPrefixedFrameCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6FF3A418C8882D7C4886C0 /* LengthPrefixedFrameCodec.swift */; };
+		6FC658FDCDC98E037D7455A6 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78344DDEF3010176D5DACF25 /* HapticsManager.swift */; };
+		7121174E3368BBE2316EBEB2 /* KeyboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D41E3C01DC988272C99D6F /* KeyboardController.swift */; };
+		719F455437C18A96AE855CA6 /* MouseButtonsBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70F2F2BEA3D0A03F0F47DCD /* MouseButtonsBar.swift */; };
+		74D3C0EC119669D673287E67 /* PocketPointerClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A26A6E9F991C986FDE03A121 /* PocketPointerClient.swift */; };
+		77705D943D03008389940888 /* MenuBarContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1898D624B4D77FA3A03AF9 /* MenuBarContentView.swift */; };
+		839808D522C21DB647D401D4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54EC1116656B58A1896DACA4 /* Assets.xcassets */; };
+		8541EEE01953DCAAE5558D52 /* KeyCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6EC24C8CBB58E93459D185 /* KeyCode.swift */; };
+		8BBC3E15C50BD4ED3CC778BE /* PairingCodeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 339A166F276DA15261A17B8E /* PairingCodeSheet.swift */; };
+		8D6978433ED8F5D6FA6542C5 /* iOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8FF9071A9D26ABB6842701E /* iOSTests.swift */; };
+		9029EC589136D61D1AF56FF8 /* ClientSessionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B9DB5AF838BCCAF3FB6735 /* ClientSessionHandler.swift */; };
+		91072200A5D696DA2F939F93 /* MainTrackpadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B60344E5CA72C2FB66A2733 /* MainTrackpadView.swift */; };
+		978E9720BF9F16CCFCB4EDFE /* VirtualKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7645CDAB6DFAA147E81793E /* VirtualKeyboardView.swift */; };
+		99AC05CA5D475D9B2D6295DE /* USBLocalServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416122911097F69FB8052787 /* USBLocalServer.swift */; };
+		99B693BC512435C6BC2D9049 /* USBMuxBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD066E9A6D853A12714D8A8 /* USBMuxBridge.swift */; };
+		9CD8443EDC68FB5867C767DC /* LengthPrefixedFrameCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6FF3A418C8882D7C4886C0 /* LengthPrefixedFrameCodec.swift */; };
+		9D7C00E696BC32D88D5068C2 /* MacPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6AFCACB9923E9D835F2E7FE /* MacPickerSheet.swift */; };
+		A075287AB7E6089AF4FF756B /* ServerSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00C0EAC0CD9C802E32A52CB /* ServerSessionTests.swift */; };
+		A1D1C22C487A219361777098 /* PocketPointerMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50457ADA86D71AF326E8A046 /* PocketPointerMacApp.swift */; };
+		A51DA350B408E4AB13B59EB5 /* WebSocketTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496FDE9265F1F11BCEE131B0 /* WebSocketTransport.swift */; };
+		AC154A97F347C80C3BB8CF7C /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BAD8509F39049200ACC6653 /* AppSettings.swift */; };
+		AD542EAC5EAB36557141CAA7 /* MacSettingsWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A1B84F6A4D406D2A345120 /* MacSettingsWindowView.swift */; };
+		B76036AB8D370E4E0C8F1A19 /* InputModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222B85EE2556073F047F1FF0 /* InputModels.swift */; };
+		C2E6161A309649545EE01103 /* TrackpadSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA17ACDC872467E3CD6A067 /* TrackpadSurfaceView.swift */; };
+		C53F7D0E350635513C62FB52 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB487619A5454FBBEACD12C1 /* SettingsView.swift */; };
+		C843F8C72C03B5C04A9235F8 /* MacDiscoveryBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C44E3E091F20F13E63F3DB /* MacDiscoveryBrowser.swift */; };
+		C8C00C1F263B7EB2EFB3FC8A /* LocalWebSocketIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 799880770400C03FC2E4C43B /* LocalWebSocketIntegrationTests.swift */; };
+		CC1AE1DA9DA11BB3E0A32B52 /* ProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA3A45F2222194B2DAF698B8 /* ProtocolTests.swift */; };
+		CD18EACDC0303D2E36E65219 /* ConnectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82CC0B083AE09C83D58568B /* ConnectionHeaderView.swift */; };
+		CE1685A7452EFCE4F62FB074 /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B769DC185BC27411B376E3D5 /* CredentialStore.swift */; };
+		CF3011732F05D23F5FFCC24E /* InputControlling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1387ACDF21F022E24360FC3A /* InputControlling.swift */; };
+		D4C1D9796E3776C99056F164 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C23635BB05A0B6AA8B317041 /* Assets.xcassets */; };
+		D8E39F779280E6F1C766E9E7 /* MacInputControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DF4D30AF23724EB2868666A /* MacInputControllerTests.swift */; };
+		DD4C62950ED934AA2B34821F /* ActiveControllerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08C92038962103626A955611 /* ActiveControllerCoordinator.swift */; };
+		E4D33126C1D15A8A610E5608 /* KeyboardLayoutDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8AA7588192987B18A94521 /* KeyboardLayoutDefinition.swift */; };
+		E75D8F9378323903EC103273 /* MessageValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FDDD3B902A2BCAE2A05F02 /* MessageValidator.swift */; };
+		EB4227D6FA62872B5CF69955 /* PairingCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0813DC27F30361851698B5 /* PairingCrypto.swift */; };
+		EE27C22F2CA7D8DEAC07E65C /* ProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA3A45F2222194B2DAF698B8 /* ProtocolTests.swift */; };
+		F0C47FC7167CFCA0F41DCD7A /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B769DC185BC27411B376E3D5 /* CredentialStore.swift */; };
+		F1A7D7A09D0F93B30223EDBD /* ProtocolConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 442C65D1F548F3DCC0372915 /* ProtocolConstants.swift */; };
+		F33F4E02CB3FDFD630B33218 /* WebSocketTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496FDE9265F1F11BCEE131B0 /* WebSocketTransport.swift */; };
+		F9D8341AFB0B485534384D62 /* KeyCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD6EC24C8CBB58E93459D185 /* KeyCode.swift */; };
+		FB8705DBB8E29C65B9EAE93A /* ProtocolConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 442C65D1F548F3DCC0372915 /* ProtocolConstants.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		166292DA9DF5E3D95D2F6E24 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6CF587266F33109D84562E3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B8C023DCDBF8A3A503BFAA57;
+			remoteInfo = PocketPointerMac;
+		};
+		69D84E4C79EBE86CA0439A85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6CF587266F33109D84562E3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A4EE32D7EC09575F1BF92D88;
+			remoteInfo = PocketPointeriOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08C92038962103626A955611 /* ActiveControllerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveControllerCoordinator.swift; sourceTree = "<group>"; };
+		123E67CAA074786950EED2E6 /* CollapsibleControlStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleControlStripView.swift; sourceTree = "<group>"; };
+		1387ACDF21F022E24360FC3A /* InputControlling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputControlling.swift; sourceTree = "<group>"; };
+		16FDDD3B902A2BCAE2A05F02 /* MessageValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageValidator.swift; sourceTree = "<group>"; };
+		19B9DB5AF838BCCAF3FB6735 /* ClientSessionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientSessionHandler.swift; sourceTree = "<group>"; };
+		222B85EE2556073F047F1FF0 /* InputModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputModels.swift; sourceTree = "<group>"; };
+		2B60344E5CA72C2FB66A2733 /* MainTrackpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTrackpadView.swift; sourceTree = "<group>"; };
+		2CCEDEF0514335B59450373C /* WireMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WireMessage.swift; sourceTree = "<group>"; };
+		339A166F276DA15261A17B8E /* PairingCodeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingCodeSheet.swift; sourceTree = "<group>"; };
+		3658C95797739BE6B6D9D815 /* macOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = macOSTests.swift; sourceTree = "<group>"; };
+		416122911097F69FB8052787 /* USBLocalServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBLocalServer.swift; sourceTree = "<group>"; };
+		442C65D1F548F3DCC0372915 /* ProtocolConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolConstants.swift; sourceTree = "<group>"; };
+		496FDE9265F1F11BCEE131B0 /* WebSocketTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketTransport.swift; sourceTree = "<group>"; };
+		4C0813DC27F30361851698B5 /* PairingCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingCrypto.swift; sourceTree = "<group>"; };
+		50457ADA86D71AF326E8A046 /* PocketPointerMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketPointerMacApp.swift; sourceTree = "<group>"; };
+		534796BCBEB2B0B231AAC288 /* PocketPointerMacTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketPointerMacTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		548D522050A7B58918456B51 /* AccessibilityPermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityPermissionManager.swift; sourceTree = "<group>"; };
+		54EC1116656B58A1896DACA4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		557A564DF8BD472C0E1E5722 /* PocketPointerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketPointerViewModel.swift; sourceTree = "<group>"; };
+		55D41E3C01DC988272C99D6F /* KeyboardController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardController.swift; sourceTree = "<group>"; };
+		5E04E26E09224DD3D0F450A2 /* MacAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacAppModel.swift; sourceTree = "<group>"; };
+		68D361AA47E8E3F0F713273F /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		78344DDEF3010176D5DACF25 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
+		799880770400C03FC2E4C43B /* LocalWebSocketIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalWebSocketIntegrationTests.swift; sourceTree = "<group>"; };
+		8176EA4BB3A8ED7BF4FB60B7 /* InputCommandRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputCommandRouter.swift; sourceTree = "<group>"; };
+		8B4EBDD4D59C5391431ABA4E /* MacQuartzInputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacQuartzInputController.swift; sourceTree = "<group>"; };
+		8BAD8509F39049200ACC6653 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		954DE4C45ACD28402F98349B /* ReconnectionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReconnectionPolicy.swift; sourceTree = "<group>"; };
+		9DF4D30AF23724EB2868666A /* MacInputControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacInputControllerTests.swift; sourceTree = "<group>"; };
+		A26A6E9F991C986FDE03A121 /* PocketPointerClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketPointerClient.swift; sourceTree = "<group>"; };
+		A43F3E6580C824BA4CEF43E9 /* MouseDeltaCoalescer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseDeltaCoalescer.swift; sourceTree = "<group>"; };
+		A8FF9071A9D26ABB6842701E /* iOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSTests.swift; sourceTree = "<group>"; };
+		AE1898D624B4D77FA3A03AF9 /* MenuBarContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContentView.swift; sourceTree = "<group>"; };
+		AFD066E9A6D853A12714D8A8 /* USBMuxBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBMuxBridge.swift; sourceTree = "<group>"; };
+		B1A1B84F6A4D406D2A345120 /* MacSettingsWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsWindowView.swift; sourceTree = "<group>"; };
+		B6AFCACB9923E9D835F2E7FE /* MacPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPickerSheet.swift; sourceTree = "<group>"; };
+		B769DC185BC27411B376E3D5 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
+		BA3A45F2222194B2DAF698B8 /* ProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolTests.swift; sourceTree = "<group>"; };
+		BE5E4399334F13C7D9DDD778 /* TrackpadGestureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadGestureEngine.swift; sourceTree = "<group>"; };
+		BEA17ACDC872467E3CD6A067 /* TrackpadSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadSurfaceView.swift; sourceTree = "<group>"; };
+		BFC161E4957C3C36D44C3992 /* KeyboardControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardControllerTests.swift; sourceTree = "<group>"; };
+		C00C0EAC0CD9C802E32A52CB /* ServerSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSessionTests.swift; sourceTree = "<group>"; };
+		C23635BB05A0B6AA8B317041 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C70F2F2BEA3D0A03F0F47DCD /* MouseButtonsBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseButtonsBar.swift; sourceTree = "<group>"; };
+		CB6FF3A418C8882D7C4886C0 /* LengthPrefixedFrameCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LengthPrefixedFrameCodec.swift; sourceTree = "<group>"; };
+		CB8AA7588192987B18A94521 /* KeyboardLayoutDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLayoutDefinition.swift; sourceTree = "<group>"; };
+		CEFF1D27CB875AD1940AF51E /* PocketPointeriOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketPointeriOSApp.swift; sourceTree = "<group>"; };
+		D82CC0B083AE09C83D58568B /* ConnectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionHeaderView.swift; sourceTree = "<group>"; };
+		D9C44E3E091F20F13E63F3DB /* MacDiscoveryBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDiscoveryBrowser.swift; sourceTree = "<group>"; };
+		E5691BC7FF69CA622EADA45C /* PocketPointeriOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PocketPointeriOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7645CDAB6DFAA147E81793E /* VirtualKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualKeyboardView.swift; sourceTree = "<group>"; };
+		E8E8D4F459EB223D0F4D8BEE /* PocketPointeriOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PocketPointeriOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB487619A5454FBBEACD12C1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		ECB987195EB758A7DDE89AFF /* PocketPointerMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PocketPointerMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE2A792E38608C2AA2ACCC3E /* PocketPointerServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketPointerServer.swift; sourceTree = "<group>"; };
+		FA99F1907675665192CC855A /* TrackpadGestureEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackpadGestureEngineTests.swift; sourceTree = "<group>"; };
+		FD6EC24C8CBB58E93459D185 /* KeyCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCode.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		022FEAE62E578ED45EEEC652 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C23635BB05A0B6AA8B317041 /* Assets.xcassets */,
+				50457ADA86D71AF326E8A046 /* PocketPointerMacApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		07A56200EEC17CEE9CAE7CDF /* Trackpad */ = {
+			isa = PBXGroup;
+			children = (
+				C70F2F2BEA3D0A03F0F47DCD /* MouseButtonsBar.swift */,
+			);
+			path = Trackpad;
+			sourceTree = "<group>";
+		};
+		085263162F6CA9674F7092A5 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				A8FF9071A9D26ABB6842701E /* iOSTests.swift */,
+				BFC161E4957C3C36D44C3992 /* KeyboardControllerTests.swift */,
+				FA99F1907675665192CC855A /* TrackpadGestureEngineTests.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		16FB46B725E356ECE3844CA5 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				EB487619A5454FBBEACD12C1 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		1E1B2E80810F720CB7167396 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E9CC077E235C7AA3DB069766 /* App */,
+				5285DE6A12F3B469787333F1 /* Gestures */,
+				EDD282D97192063801C0CEC6 /* Networking */,
+				E6588407762DB7F75E46F678 /* Settings */,
+				E2051C1D80C44A0AE897E696 /* Utilities */,
+				A23E4495B88EC49D97B65A09 /* ViewModels */,
+				5E89BEF7213DCF75C68C33C6 /* Views */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		2EE8803CD699749AA75DE9FF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E8E8D4F459EB223D0F4D8BEE /* PocketPointeriOS.app */,
+				E5691BC7FF69CA622EADA45C /* PocketPointeriOSTests.xctest */,
+				ECB987195EB758A7DDE89AFF /* PocketPointerMac.app */,
+				534796BCBEB2B0B231AAC288 /* PocketPointerMacTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3ACFF97DFBC7F7D19DFFC3C9 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				08C92038962103626A955611 /* ActiveControllerCoordinator.swift */,
+				19B9DB5AF838BCCAF3FB6735 /* ClientSessionHandler.swift */,
+				EE2A792E38608C2AA2ACCC3E /* PocketPointerServer.swift */,
+				AFD066E9A6D853A12714D8A8 /* USBMuxBridge.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		47F734A41F3479E68BD45A6A /* Keyboard */ = {
+			isa = PBXGroup;
+			children = (
+				CB8AA7588192987B18A94521 /* KeyboardLayoutDefinition.swift */,
+				E7645CDAB6DFAA147E81793E /* VirtualKeyboardView.swift */,
+			);
+			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		48BACD498F9C7CFE17DBC00F /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B769DC185BC27411B376E3D5 /* CredentialStore.swift */,
+				4C0813DC27F30361851698B5 /* PairingCrypto.swift */,
+				496FDE9265F1F11BCEE131B0 /* WebSocketTransport.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		5285DE6A12F3B469787333F1 /* Gestures */ = {
+			isa = PBXGroup;
+			children = (
+				BE5E4399334F13C7D9DDD778 /* TrackpadGestureEngine.swift */,
+				BEA17ACDC872467E3CD6A067 /* TrackpadSurfaceView.swift */,
+			);
+			path = Gestures;
+			sourceTree = "<group>";
+		};
+		5E89BEF7213DCF75C68C33C6 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				2B60344E5CA72C2FB66A2733 /* MainTrackpadView.swift */,
+				98DCD29F192DBE3466F21B2D /* Connection */,
+				ECE0F2976F697739F10453F4 /* Controls */,
+				47F734A41F3479E68BD45A6A /* Keyboard */,
+				16FB46B725E356ECE3844CA5 /* Settings */,
+				07A56200EEC17CEE9CAE7CDF /* Trackpad */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		65018D3C443A028296D8667C /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				68D361AA47E8E3F0F713273F /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		7555D1FFFEE0559841A95E94 /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				CB6FF3A418C8882D7C4886C0 /* LengthPrefixedFrameCodec.swift */,
+				16FDDD3B902A2BCAE2A05F02 /* MessageValidator.swift */,
+				442C65D1F548F3DCC0372915 /* ProtocolConstants.swift */,
+				2CCEDEF0514335B59450373C /* WireMessage.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		8D983FF9DA0974D5C371ACC0 /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				548D522050A7B58918456B51 /* AccessibilityPermissionManager.swift */,
+			);
+			path = Permissions;
+			sourceTree = "<group>";
+		};
+		98DCD29F192DBE3466F21B2D /* Connection */ = {
+			isa = PBXGroup;
+			children = (
+				D82CC0B083AE09C83D58568B /* ConnectionHeaderView.swift */,
+				B6AFCACB9923E9D835F2E7FE /* MacPickerSheet.swift */,
+				339A166F276DA15261A17B8E /* PairingCodeSheet.swift */,
+			);
+			path = Connection;
+			sourceTree = "<group>";
+		};
+		99A4200C11931FDC6A5064D1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				085263162F6CA9674F7092A5 /* iOS */,
+				B43390E22490946634778AC1 /* macOS */,
+				CB51402F2B9993E180831270 /* Shared */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		9CAC28DDEEA779563F93C79A /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				5E04E26E09224DD3D0F450A2 /* MacAppModel.swift */,
+				B1A1B84F6A4D406D2A345120 /* MacSettingsWindowView.swift */,
+				AE1898D624B4D77FA3A03AF9 /* MenuBarContentView.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		A23E4495B88EC49D97B65A09 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				55D41E3C01DC988272C99D6F /* KeyboardController.swift */,
+				557A564DF8BD472C0E1E5722 /* PocketPointerViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		B43390E22490946634778AC1 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				799880770400C03FC2E4C43B /* LocalWebSocketIntegrationTests.swift */,
+				9DF4D30AF23724EB2868666A /* MacInputControllerTests.swift */,
+				3658C95797739BE6B6D9D815 /* macOSTests.swift */,
+				C00C0EAC0CD9C802E32A52CB /* ServerSessionTests.swift */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		C3E0B45ABE474245E8F48BA9 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				022FEAE62E578ED45EEEC652 /* App */,
+				DBAD40436DA8BC6FA764CEFE /* Input */,
+				9CAC28DDEEA779563F93C79A /* MenuBar */,
+				3ACFF97DFBC7F7D19DFFC3C9 /* Networking */,
+				8D983FF9DA0974D5C371ACC0 /* Permissions */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		CB51402F2B9993E180831270 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				BA3A45F2222194B2DAF698B8 /* ProtocolTests.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DBAD40436DA8BC6FA764CEFE /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				8176EA4BB3A8ED7BF4FB60B7 /* InputCommandRouter.swift */,
+				1387ACDF21F022E24360FC3A /* InputControlling.swift */,
+				8B4EBDD4D59C5391431ABA4E /* MacQuartzInputController.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		DC9D625B59E5D148650F47AA = {
+			isa = PBXGroup;
+			children = (
+				65018D3C443A028296D8667C /* Config */,
+				1E1B2E80810F720CB7167396 /* iOS */,
+				C3E0B45ABE474245E8F48BA9 /* macOS */,
+				DD5F35D29C657D4C21BCF1C9 /* Shared */,
+				99A4200C11931FDC6A5064D1 /* Tests */,
+				2EE8803CD699749AA75DE9FF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DD5F35D29C657D4C21BCF1C9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				EDCA2619FB36F3E5914A53F4 /* Models */,
+				7555D1FFFEE0559841A95E94 /* Protocol */,
+				48BACD498F9C7CFE17DBC00F /* Utilities */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E2051C1D80C44A0AE897E696 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				78344DDEF3010176D5DACF25 /* HapticsManager.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		E6588407762DB7F75E46F678 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				8BAD8509F39049200ACC6653 /* AppSettings.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E9CC077E235C7AA3DB069766 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				54EC1116656B58A1896DACA4 /* Assets.xcassets */,
+				CEFF1D27CB875AD1940AF51E /* PocketPointeriOSApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		ECE0F2976F697739F10453F4 /* Controls */ = {
+			isa = PBXGroup;
+			children = (
+				123E67CAA074786950EED2E6 /* CollapsibleControlStripView.swift */,
+			);
+			path = Controls;
+			sourceTree = "<group>";
+		};
+		EDCA2619FB36F3E5914A53F4 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				222B85EE2556073F047F1FF0 /* InputModels.swift */,
+				FD6EC24C8CBB58E93459D185 /* KeyCode.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		EDD282D97192063801C0CEC6 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				D9C44E3E091F20F13E63F3DB /* MacDiscoveryBrowser.swift */,
+				A43F3E6580C824BA4CEF43E9 /* MouseDeltaCoalescer.swift */,
+				A26A6E9F991C986FDE03A121 /* PocketPointerClient.swift */,
+				954DE4C45ACD28402F98349B /* ReconnectionPolicy.swift */,
+				416122911097F69FB8052787 /* USBLocalServer.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9F7120DFA3630BF0B4E1647A /* PocketPointerMacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 662F421649B7E36ACA7E91F7 /* Build configuration list for PBXNativeTarget "PocketPointerMacTests" */;
+			buildPhases = (
+				9C77490513F7D636C27B405B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA360107167505FD2C4D9679 /* PBXTargetDependency */,
+			);
+			name = PocketPointerMacTests;
+			packageProductDependencies = (
+			);
+			productName = PocketPointerMacTests;
+			productReference = 534796BCBEB2B0B231AAC288 /* PocketPointerMacTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A4EE32D7EC09575F1BF92D88 /* PocketPointeriOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2CDE934D520F5E655CE6A057 /* Build configuration list for PBXNativeTarget "PocketPointeriOS" */;
+			buildPhases = (
+				06099198172CE2240969C8D9 /* Sources */,
+				FB527AE3AB2BDEC5A7E4A776 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketPointeriOS;
+			packageProductDependencies = (
+			);
+			productName = PocketPointeriOS;
+			productReference = E8E8D4F459EB223D0F4D8BEE /* PocketPointeriOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B8C023DCDBF8A3A503BFAA57 /* PocketPointerMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 899EBBF39693D25579C8BFA7 /* Build configuration list for PBXNativeTarget "PocketPointerMac" */;
+			buildPhases = (
+				2DB7C993B014B59952817FC3 /* Sources */,
+				C6808710B055CF4963A9B3BC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketPointerMac;
+			packageProductDependencies = (
+			);
+			productName = PocketPointerMac;
+			productReference = ECB987195EB758A7DDE89AFF /* PocketPointerMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F717281C59A4E4B3E77A990C /* PocketPointeriOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 68281AA8E7470692C78EFA4C /* Build configuration list for PBXNativeTarget "PocketPointeriOSTests" */;
+			buildPhases = (
+				095F4746244AD1824C1061B7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FB93B7DB0E54F8848254469B /* PBXTargetDependency */,
+			);
+			name = PocketPointeriOSTests;
+			packageProductDependencies = (
+			);
+			productName = PocketPointeriOSTests;
+			productReference = E5691BC7FF69CA622EADA45C /* PocketPointeriOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E6CF587266F33109D84562E3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9F7120DFA3630BF0B4E1647A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A4EE32D7EC09575F1BF92D88 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					B8C023DCDBF8A3A503BFAA57 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F717281C59A4E4B3E77A990C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BF8AC937AD0436EDFE684F58 /* Build configuration list for PBXProject "PocketPointer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DC9D625B59E5D148650F47AA;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2EE8803CD699749AA75DE9FF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B8C023DCDBF8A3A503BFAA57 /* PocketPointerMac */,
+				9F7120DFA3630BF0B4E1647A /* PocketPointerMacTests */,
+				A4EE32D7EC09575F1BF92D88 /* PocketPointeriOS */,
+				F717281C59A4E4B3E77A990C /* PocketPointeriOSTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C6808710B055CF4963A9B3BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4C1D9796E3776C99056F164 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB527AE3AB2BDEC5A7E4A776 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				839808D522C21DB647D401D4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		06099198172CE2240969C8D9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC154A97F347C80C3BB8CF7C /* AppSettings.swift in Sources */,
+				5C5BFA286BE6DB331FC17C77 /* CollapsibleControlStripView.swift in Sources */,
+				CD18EACDC0303D2E36E65219 /* ConnectionHeaderView.swift in Sources */,
+				CE1685A7452EFCE4F62FB074 /* CredentialStore.swift in Sources */,
+				6FC658FDCDC98E037D7455A6 /* HapticsManager.swift in Sources */,
+				012C9E4BDDDAFCF680052B08 /* InputModels.swift in Sources */,
+				F9D8341AFB0B485534384D62 /* KeyCode.swift in Sources */,
+				7121174E3368BBE2316EBEB2 /* KeyboardController.swift in Sources */,
+				E4D33126C1D15A8A610E5608 /* KeyboardLayoutDefinition.swift in Sources */,
+				9CD8443EDC68FB5867C767DC /* LengthPrefixedFrameCodec.swift in Sources */,
+				C843F8C72C03B5C04A9235F8 /* MacDiscoveryBrowser.swift in Sources */,
+				9D7C00E696BC32D88D5068C2 /* MacPickerSheet.swift in Sources */,
+				91072200A5D696DA2F939F93 /* MainTrackpadView.swift in Sources */,
+				205F016047723D84E52FDCED /* MessageValidator.swift in Sources */,
+				719F455437C18A96AE855CA6 /* MouseButtonsBar.swift in Sources */,
+				210052C182C87CE7BBA2089F /* MouseDeltaCoalescer.swift in Sources */,
+				8BBC3E15C50BD4ED3CC778BE /* PairingCodeSheet.swift in Sources */,
+				EB4227D6FA62872B5CF69955 /* PairingCrypto.swift in Sources */,
+				74D3C0EC119669D673287E67 /* PocketPointerClient.swift in Sources */,
+				63F30388D81E8AEEFFABD651 /* PocketPointerViewModel.swift in Sources */,
+				5D8335572BAF12C89A122122 /* PocketPointeriOSApp.swift in Sources */,
+				F1A7D7A09D0F93B30223EDBD /* ProtocolConstants.swift in Sources */,
+				39C8B7D445A9509B803F267B /* ReconnectionPolicy.swift in Sources */,
+				C53F7D0E350635513C62FB52 /* SettingsView.swift in Sources */,
+				47605401897E61BB03F1FCB7 /* TrackpadGestureEngine.swift in Sources */,
+				C2E6161A309649545EE01103 /* TrackpadSurfaceView.swift in Sources */,
+				99AC05CA5D475D9B2D6295DE /* USBLocalServer.swift in Sources */,
+				978E9720BF9F16CCFCB4EDFE /* VirtualKeyboardView.swift in Sources */,
+				F33F4E02CB3FDFD630B33218 /* WebSocketTransport.swift in Sources */,
+				26335F04C5F75F04B84F1656 /* WireMessage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		095F4746244AD1824C1061B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				322AF66F865E2084592E4C67 /* KeyboardControllerTests.swift in Sources */,
+				CC1AE1DA9DA11BB3E0A32B52 /* ProtocolTests.swift in Sources */,
+				638A12CC6676841F4A13FABA /* TrackpadGestureEngineTests.swift in Sources */,
+				8D6978433ED8F5D6FA6542C5 /* iOSTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2DB7C993B014B59952817FC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A8694E024B03D17EC77B887 /* AccessibilityPermissionManager.swift in Sources */,
+				DD4C62950ED934AA2B34821F /* ActiveControllerCoordinator.swift in Sources */,
+				9029EC589136D61D1AF56FF8 /* ClientSessionHandler.swift in Sources */,
+				F0C47FC7167CFCA0F41DCD7A /* CredentialStore.swift in Sources */,
+				688DA992E7D5A5877C02B758 /* InputCommandRouter.swift in Sources */,
+				CF3011732F05D23F5FFCC24E /* InputControlling.swift in Sources */,
+				B76036AB8D370E4E0C8F1A19 /* InputModels.swift in Sources */,
+				8541EEE01953DCAAE5558D52 /* KeyCode.swift in Sources */,
+				6D8F57742D8529599538DFC5 /* LengthPrefixedFrameCodec.swift in Sources */,
+				41AE504DE3B90ADD536868FA /* MacAppModel.swift in Sources */,
+				291230961A0EA628711D390F /* MacQuartzInputController.swift in Sources */,
+				AD542EAC5EAB36557141CAA7 /* MacSettingsWindowView.swift in Sources */,
+				77705D943D03008389940888 /* MenuBarContentView.swift in Sources */,
+				E75D8F9378323903EC103273 /* MessageValidator.swift in Sources */,
+				4EB237C193C5CCC59725FB12 /* PairingCrypto.swift in Sources */,
+				A1D1C22C487A219361777098 /* PocketPointerMacApp.swift in Sources */,
+				128E543DB6DEB25B717D8AC1 /* PocketPointerServer.swift in Sources */,
+				FB8705DBB8E29C65B9EAE93A /* ProtocolConstants.swift in Sources */,
+				99B693BC512435C6BC2D9049 /* USBMuxBridge.swift in Sources */,
+				A51DA350B408E4AB13B59EB5 /* WebSocketTransport.swift in Sources */,
+				4D3DC276D6A5EE305C436DF6 /* WireMessage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C77490513F7D636C27B405B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8C00C1F263B7EB2EFB3FC8A /* LocalWebSocketIntegrationTests.swift in Sources */,
+				D8E39F779280E6F1C766E9E7 /* MacInputControllerTests.swift in Sources */,
+				EE27C22F2CA7D8DEAC07E65C /* ProtocolTests.swift in Sources */,
+				A075287AB7E6089AF4FF756B /* ServerSessionTests.swift in Sources */,
+				1BA4050F5283AFA918B7096C /* macOSTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BA360107167505FD2C4D9679 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B8C023DCDBF8A3A503BFAA57 /* PocketPointerMac */;
+			targetProxy = 166292DA9DF5E3D95D2F6E24 /* PBXContainerItemProxy */;
+		};
+		FB93B7DB0E54F8848254469B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A4EE32D7EC09575F1BF92D88 /* PocketPointeriOS */;
+			targetProxy = 69D84E4C79EBE86CA0439A85 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		07718021BC12B052EA9BBD50 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 68D361AA47E8E3F0F713273F /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		08343352288E837D1F9F3F47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/App/PocketPointerMac.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = macOS/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_MAC_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = PocketPointerMac;
+				PRODUCT_NAME = PocketPointerMac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		0A02EA8B7A88183BEEE3A177 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/App/PocketPointerMac.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = macOS/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_MAC_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = PocketPointerMac;
+				PRODUCT_NAME = PocketPointerMac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		0FDA4DD0F2AEDAE205D5F0F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_MAC_BUNDLE_ID).tests";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketPointerMac.app/Contents/MacOS/PocketPointerMac";
+			};
+			name = Release;
+		};
+		120F9A6A4CDC96B11739AB5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOS/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_IOS_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = PocketPointeriOS;
+				PRODUCT_NAME = PocketPointeriOS;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2F63C5C7BAF9603194BA4F1A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOS/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_IOS_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = PocketPointeriOS;
+				PRODUCT_NAME = PocketPointeriOS;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		53ACAF5E3E941687AA742559 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_IOS_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketPointeriOS.app/PocketPointeriOS";
+			};
+			name = Release;
+		};
+		8BB7E6023610335247E81AF8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_IOS_BUNDLE_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketPointeriOS.app/PocketPointeriOS";
+			};
+			name = Debug;
+		};
+		8F7F6387DD1F57F4D72538D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 68D361AA47E8E3F0F713273F /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		E44145B6D79799AEA46CC38C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(POCKETPOINTER_MAC_BUNDLE_ID).tests";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketPointerMac.app/Contents/MacOS/PocketPointerMac";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2CDE934D520F5E655CE6A057 /* Build configuration list for PBXNativeTarget "PocketPointeriOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				120F9A6A4CDC96B11739AB5E /* Debug */,
+				2F63C5C7BAF9603194BA4F1A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		662F421649B7E36ACA7E91F7 /* Build configuration list for PBXNativeTarget "PocketPointerMacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E44145B6D79799AEA46CC38C /* Debug */,
+				0FDA4DD0F2AEDAE205D5F0F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		68281AA8E7470692C78EFA4C /* Build configuration list for PBXNativeTarget "PocketPointeriOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BB7E6023610335247E81AF8 /* Debug */,
+				53ACAF5E3E941687AA742559 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		899EBBF39693D25579C8BFA7 /* Build configuration list for PBXNativeTarget "PocketPointerMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A02EA8B7A88183BEEE3A177 /* Debug */,
+				08343352288E837D1F9F3F47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BF8AC937AD0436EDFE684F58 /* Build configuration list for PBXProject "PocketPointer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07718021BC12B052EA9BBD50 /* Debug */,
+				8F7F6387DD1F57F4D72538D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E6CF587266F33109D84562E3 /* Project object */;
+}
