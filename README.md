@@ -6,6 +6,37 @@ Built natively with Swift 6, SwiftUI, UIKit multi-touch, Network.framework (WebS
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="35%">
+      <img src="docs/images/iphone-trackpad-usb.png" alt="PocketPointer iPhone trackpad interface connected via USB with expanded Media and Mac Controls" width="220">
+    </td>
+    <td align="center" valign="middle" width="65%">
+      <img src="docs/images/ipad-trackpad-wifi.png" alt="PocketPointer iPad landscape trackpad interface connected over local Wi-Fi" width="540">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>iPhone (USB-C)</strong><br>
+      <sub>Main trackpad view with low-latency USB connection and expanded Media &amp; Mac Controls.</sub>
+    </td>
+    <td align="center">
+      <strong>iPad (Wi-Fi)</strong><br>
+      <sub>Full-screen landscape trackpad interface connected over local Wi-Fi.</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/macos-companion.png" alt="PocketPointer Mac menu bar companion popover showing server and Accessibility status" width="341"><br>
+  <strong>macOS Menu Bar Companion</strong><br>
+  <sub>Lightweight menu bar app showing connection status, Accessibility permission, and server controls.</sub>
+</p>
+
+---
+
 ## Architecture
 
 PocketPointer is a single Xcode project (`PocketPointer.xcodeproj`, generated cleanly from `project.yml`) containing two independent native application targets (universal iPhone & iPad client + macOS menu bar companion) plus shared protocol/crypto code and automated test suites:
