@@ -12,6 +12,7 @@ PocketPointer is a single Xcode project (`PocketPointer.xcodeproj`, generated cl
 
 ```
 PocketPointer/
+├── LICENSE                          # PolyForm Noncommercial License 1.0.0
 ├── project.yml                      # XcodeGen project specification
 ├── PocketPointer.xcodeproj          # Ready-to-open Xcode project
 ├── Config/
@@ -204,3 +205,18 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild \
 6. **iOS / iPadOS Background Suspension**: iOS and iPadOS suspend local WebSocket connections shortly after locking the screen or switching away from the app. PocketPointer releases any held buttons/modifiers when backgrounded and automatically reconnects when returned to the foreground.
 7. **Guest / Corporate Wi-Fi Isolation**: Some public or enterprise Wi-Fi routers block mDNS/Bonjour multicast or client-to-client traffic (AP isolation). In those environments, either plug in your iPhone or iPad via **USB-C** (automatic direct tunnel via `usbmuxd`, zero Wi-Fi required) or use the **Manual Local Connection** (Mac IP + Port shown in the Mac menu bar) inside the Connect sheet.
 8. **USB Tunnel (`usbmuxd`) Note**: Direct USB-C connectivity uses macOS's local `/var/run/usbmuxd` daemon (the same local Unix socket Xcode uses) bridging to a loopback-only (`127.0.0.1:47891`) listener on iOS/iPadOS. Because `usbmuxd` is an undocumented macOS system socket, it is suited for personal/direct installs outside the Mac App Store; the Wi-Fi Bonjour/WebSocket path uses 100% public Apple APIs and operates completely independently.
+
+---
+
+## License
+
+PocketPointer is a **source-available** project (not an OSI-approved open-source project) distributed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)** (<https://polyformproject.org/licenses/noncommercial/1.0.0>).
+
+- **Permitted uses:** Personal study, experimentation, hobby projects and other noncommercial purposes are permitted. Use by educational institutions, public research organisations and the other organisations listed in the licence is also permitted under its terms.
+- **Commercial use**: Commercial use is not permitted under this license and requires separate permission from the copyright holder.
+- **Commercial licensing enquiries:** Commercial licensing enquiries are welcome — please contact the repository owner privately through GitHub.
+- **Required Notice**:
+
+  Required Notice: Copyright (c) 2026 Leonardo Garzelli
+
+- **Third-party components & platform assets**: PocketPointer relies on Apple system frameworks, SF Symbols, and Apple developer tools rather than external third-party packages. All Apple frameworks, symbols, trademarks, and any third-party materials or assets remain the property of their respective owners and are governed by their own applicable licenses and terms.
