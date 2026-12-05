@@ -96,6 +96,20 @@ public enum TrackpadDensityStyle: String, Codable, CaseIterable, Identifiable, S
     }
 }
 
+public enum ScrollStripSide: String, Codable, CaseIterable, Identifiable, Sendable {
+    case left
+    case right
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .left: return "Left"
+        case .right: return "Right"
+        }
+    }
+}
+
 /// Persisted iOS settings backed by UserDefaults (no cloud sync, no telemetry).
 @MainActor
 @Observable
@@ -110,6 +124,11 @@ public final class AppSettings {
     public var tapToClick: Bool { didSet { defaults.set(tapToClick, forKey: Keys.tapToClick) } }
     public var trackpadHapticsEnabled: Bool { didSet { defaults.set(trackpadHapticsEnabled, forKey: Keys.trackpadHapticsEnabled) } }
     public var showMiddleClickButton: Bool { didSet { defaults.set(showMiddleClickButton, forKey: Keys.showMiddleClickButton) } }
+
+    // MARK: - One-Finger Scroll Bar
+    public var oneFingerScrollBarEnabled: Bool { didSet { defaults.set(oneFingerScrollBarEnabled, forKey: Keys.oneFingerScrollBarEnabled) } }
+    public var oneFingerScrollBarSide: ScrollStripSide { didSet { defaults.set(oneFingerScrollBarSide.rawValue, forKey: Keys.oneFingerScrollBarSide) } }
+    public var oneFingerScrollSensitivity: Double { didSet { defaults.set(oneFingerScrollSensitivity, forKey: Keys.oneFingerScrollSensitivity) } }
 
     // MARK: - Advanced Gesture Mappings
     public var pinchToZoomEnabled: Bool { didSet { defaults.set(pinchToZoomEnabled, forKey: Keys.pinchToZoomEnabled) } }
@@ -146,6 +165,10 @@ public final class AppSettings {
         self.tapToClick = defaults.object(forKey: Keys.tapToClick) as? Bool ?? true
         self.trackpadHapticsEnabled = defaults.object(forKey: Keys.trackpadHapticsEnabled) as? Bool ?? true
         self.showMiddleClickButton = defaults.object(forKey: Keys.showMiddleClickButton) as? Bool ?? false
+
+        self.oneFingerScrollBarEnabled = defaults.object(forKey: Keys.oneFingerScrollBarEnabled) as? Bool ?? false
+        self.oneFingerScrollBarSide = (defaults.string(forKey: Keys.oneFingerScrollBarSide)).flatMap(ScrollStripSide.init(rawValue:)) ?? .right
+        self.oneFingerScrollSensitivity = defaults.object(forKey: Keys.oneFingerScrollSensitivity) as? Double ?? 1.2
 
         self.pinchToZoomEnabled = defaults.object(forKey: Keys.pinchToZoomEnabled) as? Bool ?? true
         self.twoFingerDoubleTapEnabled = defaults.object(forKey: Keys.twoFingerDoubleTapEnabled) as? Bool ?? true
@@ -189,6 +212,9 @@ public final class AppSettings {
         tapToClick = true
         trackpadHapticsEnabled = true
         showMiddleClickButton = false
+        oneFingerScrollBarEnabled = false
+        oneFingerScrollBarSide = .right
+        oneFingerScrollSensitivity = 1.2
         pinchToZoomEnabled = true
         twoFingerDoubleTapEnabled = true
         twoFingerDoubleTapAction = .smartZoom
@@ -206,6 +232,9 @@ public final class AppSettings {
         static let tapToClick = "pp.trackpad.tapToClick"
         static let trackpadHapticsEnabled = "pp.trackpad.haptics"
         static let showMiddleClickButton = "pp.trackpad.middleClick"
+        static let oneFingerScrollBarEnabled = "pp.scrollBar.enabled"
+        static let oneFingerScrollBarSide = "pp.scrollBar.side"
+        static let oneFingerScrollSensitivity = "pp.scrollBar.sensitivity"
         static let pinchToZoomEnabled = "pp.gestures.pinchZoom"
         static let twoFingerDoubleTapEnabled = "pp.gestures.twoFingerDoubleTapEnabled"
         static let twoFingerDoubleTapAction = "pp.gestures.twoFingerDoubleTapAction"

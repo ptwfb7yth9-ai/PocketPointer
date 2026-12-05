@@ -15,6 +15,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 trackpadSection
+                oneFingerScrollBarSection
                 gesturesSection
                 keyboardSection
                 connectionSection
@@ -87,6 +88,40 @@ struct SettingsView: View {
             Text("Trackpad")
         } footer: {
             Text(viewModel.settings.accelerationMode.detail)
+        }
+    }
+
+    // MARK: - One-Finger Scroll Bar
+
+    private var oneFingerScrollBarSection: some View {
+        Section {
+            Toggle("Show One-Finger Scroll Bar", isOn: $settings.oneFingerScrollBarEnabled)
+
+            LabeledContent("Position") {
+                Picker("Scroll Bar Position", selection: $settings.oneFingerScrollBarSide) {
+                    ForEach(ScrollStripSide.allCases) { side in
+                        Text(side.displayName).tag(side)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(maxWidth: 160)
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text("Scroll Bar Sensitivity")
+                    Spacer()
+                    Text(String(format: "%.2fx", viewModel.settings.oneFingerScrollSensitivity))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+                Slider(value: $settings.oneFingerScrollSensitivity, in: 0.3...4.0, step: 0.05)
+            }
+        } header: {
+            Text("One-Finger Scroll Bar")
+        } footer: {
+            Text("Adds a vertical edge strip for smooth single-finger scrolling that follows your finger speed and respects Natural Scrolling. Automatically hides while the keyboard is open.")
         }
     }
 

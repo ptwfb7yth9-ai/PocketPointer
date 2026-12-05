@@ -38,7 +38,7 @@ struct MainTrackpadView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .transition(.opacity)
                 } else {
-                    trackpadContainer
+                    trackpadAreaWithOptionalScrollBar
 
                     if viewModel.isKeyboardVisible {
                         VirtualKeyboardView(viewModel: viewModel, keyboard: viewModel.keyboard)
@@ -158,6 +158,29 @@ struct MainTrackpadView: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(Color.red.opacity(0.3), lineWidth: 1)
         )
+    }
+
+    private var shouldShowScrollBar: Bool {
+        viewModel.settings.oneFingerScrollBarEnabled && !viewModel.isKeyboardVisible
+    }
+
+    private var trackpadAreaWithOptionalScrollBar: some View {
+        HStack(spacing: 8) {
+            if shouldShowScrollBar && viewModel.settings.oneFingerScrollBarSide == .left {
+                VerticalScrollStripView(viewModel: viewModel)
+                    .transition(.move(edge: .leading).combined(with: .opacity))
+            }
+
+            trackpadContainer
+
+            if shouldShowScrollBar && viewModel.settings.oneFingerScrollBarSide == .right {
+                VerticalScrollStripView(viewModel: viewModel)
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .animation(.spring(response: 0.28, dampingFraction: 0.86), value: shouldShowScrollBar)
+        .animation(.spring(response: 0.28, dampingFraction: 0.86), value: viewModel.settings.oneFingerScrollBarSide)
     }
 
     private var trackpadContainer: some View {

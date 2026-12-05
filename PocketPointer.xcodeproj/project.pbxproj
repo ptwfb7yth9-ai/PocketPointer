@@ -20,6 +20,7 @@
 		47605401897E61BB03F1FCB7 /* TrackpadGestureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE5E4399334F13C7D9DDD778 /* TrackpadGestureEngine.swift */; };
 		4D3DC276D6A5EE305C436DF6 /* WireMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CCEDEF0514335B59450373C /* WireMessage.swift */; };
 		4EB237C193C5CCC59725FB12 /* PairingCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0813DC27F30361851698B5 /* PairingCrypto.swift */; };
+		56466537E8AD9366E0D07644 /* VerticalScrollStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A86DF13FC6331A7EBA3E8FC4 /* VerticalScrollStripView.swift */; };
 		5C5BFA286BE6DB331FC17C77 /* CollapsibleControlStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123E67CAA074786950EED2E6 /* CollapsibleControlStripView.swift */; };
 		5D8335572BAF12C89A122122 /* PocketPointeriOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEFF1D27CB875AD1940AF51E /* PocketPointeriOSApp.swift */; };
 		638A12CC6676841F4A13FABA /* TrackpadGestureEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA99F1907675665192CC855A /* TrackpadGestureEngineTests.swift */; };
@@ -56,6 +57,7 @@
 		CC1AE1DA9DA11BB3E0A32B52 /* ProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA3A45F2222194B2DAF698B8 /* ProtocolTests.swift */; };
 		CD18EACDC0303D2E36E65219 /* ConnectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82CC0B083AE09C83D58568B /* ConnectionHeaderView.swift */; };
 		CE1685A7452EFCE4F62FB074 /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B769DC185BC27411B376E3D5 /* CredentialStore.swift */; };
+		CE241C256D7D2C8E88B718D6 /* EdgeScrollEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1076C5490316271FB9D71B4A /* EdgeScrollEngine.swift */; };
 		CF3011732F05D23F5FFCC24E /* InputControlling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1387ACDF21F022E24360FC3A /* InputControlling.swift */; };
 		D4C1D9796E3776C99056F164 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C23635BB05A0B6AA8B317041 /* Assets.xcassets */; };
 		D8E39F779280E6F1C766E9E7 /* MacInputControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DF4D30AF23724EB2868666A /* MacInputControllerTests.swift */; };
@@ -90,6 +92,7 @@
 
 /* Begin PBXFileReference section */
 		08C92038962103626A955611 /* ActiveControllerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveControllerCoordinator.swift; sourceTree = "<group>"; };
+		1076C5490316271FB9D71B4A /* EdgeScrollEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeScrollEngine.swift; sourceTree = "<group>"; };
 		123E67CAA074786950EED2E6 /* CollapsibleControlStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsibleControlStripView.swift; sourceTree = "<group>"; };
 		1387ACDF21F022E24360FC3A /* InputControlling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputControlling.swift; sourceTree = "<group>"; };
 		16FDDD3B902A2BCAE2A05F02 /* MessageValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageValidator.swift; sourceTree = "<group>"; };
@@ -120,6 +123,7 @@
 		9DF4D30AF23724EB2868666A /* MacInputControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacInputControllerTests.swift; sourceTree = "<group>"; };
 		A26A6E9F991C986FDE03A121 /* PocketPointerClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketPointerClient.swift; sourceTree = "<group>"; };
 		A43F3E6580C824BA4CEF43E9 /* MouseDeltaCoalescer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseDeltaCoalescer.swift; sourceTree = "<group>"; };
+		A86DF13FC6331A7EBA3E8FC4 /* VerticalScrollStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerticalScrollStripView.swift; sourceTree = "<group>"; };
 		A8FF9071A9D26ABB6842701E /* iOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSTests.swift; sourceTree = "<group>"; };
 		AE1898D624B4D77FA3A03AF9 /* MenuBarContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContentView.swift; sourceTree = "<group>"; };
 		AFD066E9A6D853A12714D8A8 /* USBMuxBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBMuxBridge.swift; sourceTree = "<group>"; };
@@ -162,6 +166,7 @@
 			isa = PBXGroup;
 			children = (
 				C70F2F2BEA3D0A03F0F47DCD /* MouseButtonsBar.swift */,
+				A86DF13FC6331A7EBA3E8FC4 /* VerticalScrollStripView.swift */,
 			);
 			path = Trackpad;
 			sourceTree = "<group>";
@@ -242,6 +247,7 @@
 		5285DE6A12F3B469787333F1 /* Gestures */ = {
 			isa = PBXGroup;
 			children = (
+				1076C5490316271FB9D71B4A /* EdgeScrollEngine.swift */,
 				BE5E4399334F13C7D9DDD778 /* TrackpadGestureEngine.swift */,
 				BEA17ACDC872467E3CD6A067 /* TrackpadSurfaceView.swift */,
 			);
@@ -596,6 +602,7 @@
 				5C5BFA286BE6DB331FC17C77 /* CollapsibleControlStripView.swift in Sources */,
 				CD18EACDC0303D2E36E65219 /* ConnectionHeaderView.swift in Sources */,
 				CE1685A7452EFCE4F62FB074 /* CredentialStore.swift in Sources */,
+				CE241C256D7D2C8E88B718D6 /* EdgeScrollEngine.swift in Sources */,
 				6FC658FDCDC98E037D7455A6 /* HapticsManager.swift in Sources */,
 				012C9E4BDDDAFCF680052B08 /* InputModels.swift in Sources */,
 				F9D8341AFB0B485534384D62 /* KeyCode.swift in Sources */,
@@ -619,6 +626,7 @@
 				47605401897E61BB03F1FCB7 /* TrackpadGestureEngine.swift in Sources */,
 				C2E6161A309649545EE01103 /* TrackpadSurfaceView.swift in Sources */,
 				99AC05CA5D475D9B2D6295DE /* USBLocalServer.swift in Sources */,
+				56466537E8AD9366E0D07644 /* VerticalScrollStripView.swift in Sources */,
 				978E9720BF9F16CCFCB4EDFE /* VirtualKeyboardView.swift in Sources */,
 				F33F4E02CB3FDFD630B33218 /* WebSocketTransport.swift in Sources */,
 				26335F04C5F75F04B84F1656 /* WireMessage.swift in Sources */,

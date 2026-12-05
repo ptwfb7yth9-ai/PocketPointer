@@ -65,6 +65,7 @@ PocketPointer/
 ├── iOS/
 │   ├── App/                         # iOS/iPadOS entry point, Info.plist (Local Network + Bonjour), Assets
 │   ├── Gestures/
+│   │   ├── EdgeScrollEngine.swift       # Pure single-finger vertical scroll strip state machine
 │   │   ├── TrackpadGestureEngine.swift  # Pure multi-touch state machine & acceleration curves
 │   │   └── TrackpadSurfaceView.swift    # UIKit multi-touch UITouch surface with subtle ripples
 │   ├── Networking/
@@ -83,7 +84,7 @@ PocketPointer/
 │   └── Views/
 │       ├── MainTrackpadView.swift       # Adaptive Portrait & Landscape layouts for iPhone & iPad
 │       ├── Connection/                  # Status header, Bonjour Mac picker, 6-digit pairing sheet
-│       ├── Trackpad/                    # Holdable Left/Middle/Right buttons + keyboard toggle
+│       ├── Trackpad/                    # Holdable Left/Middle/Right buttons, one-finger scroll bar & keyboard toggle
 │       ├── Keyboard/                    # Adaptive virtual Mac keyboard (KeyboardLayoutDefinition + VirtualKeyboardView) & Text Entry mode
 │       ├── Controls/                    # Collapsible Media, Brightness & macOS workspace strip
 │       └── Settings/                    # Dedicated Trackpad, Gestures, Keyboard, Connection & Theme settings
@@ -116,6 +117,7 @@ PocketPointer/
 - **One-finger tap**: Left click (configurable tap-to-click).
 - **Two-finger tap**: Right click.
 - **Two-finger drag**: Smooth continuous vertical & horizontal scrolling (Natural or Classic direction) with accidental-click prevention when lifting fingers unevenly.
+- **One-finger vertical scroll bar**: Optional toggleable edge scroll strip (quick-toggle button in the bottom bar + Left/Right placement and dedicated sensitivity slider in Settings) for effortless one-handed scrolling that follows your finger speed, respects Natural/Classic scrolling, and automatically hides while the virtual keyboard is open.
 - **Two-finger pinch**: Configurable zoom in/out (`⌘+` / `⌘-`).
 - **Two-finger double tap**: Configurable smart action (default: Reset Zoom `⌘0`).
 - **Three-finger swipes**: Up (`Mission Control`), Down (`App Exposé`), Left/Right (`Navigate Back/Forward` or `Switch Spaces`) — all remappable in Settings.

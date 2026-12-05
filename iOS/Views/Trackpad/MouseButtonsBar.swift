@@ -42,6 +42,11 @@ struct MouseButtonsBar: View {
                 onUp: { viewModel.mouseButtonUp(.right) }
             )
 
+            // One-finger vertical scroll bar toggle (hidden in compact landscape when keyboard is open)
+            if !isCompactLandscape || !viewModel.isKeyboardVisible {
+                scrollBarToggleButton
+            }
+
             // Keyboard toggle button
             Button {
                 viewModel.haptics.selectionTick(enabled: viewModel.settings.interfaceHapticsEnabled)
@@ -52,7 +57,7 @@ struct MouseButtonsBar: View {
                 Image(systemName: viewModel.isKeyboardVisible ? "keyboard.chevron.compact.down" : "keyboard")
                     .font(.system(size: isCompactLandscape ? 17 : 19, weight: .semibold))
                     .foregroundStyle(viewModel.isKeyboardVisible ? .white : .primary)
-                    .frame(width: isCompactLandscape ? 48 : 56, height: buttonHeight)
+                    .frame(width: isCompactLandscape ? 48 : 54, height: buttonHeight)
                     .background(
                         viewModel.isKeyboardVisible
                         ? AnyShapeStyle(Color.accentColor)
@@ -68,6 +73,49 @@ struct MouseButtonsBar: View {
             .accessibilityLabel(viewModel.isKeyboardVisible ? "Hide Keyboard" : "Show Keyboard")
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var scrollBarToggleButton: some View {
+        let isEnabled = viewModel.settings.oneFingerScrollBarEnabled
+        let isActivelyShown = isEnabled && !viewModel.isKeyboardVisible
+
+        return Button {
+            viewModel.haptics.selectionTick(enabled: viewModel.settings.interfaceHapticsEnabled)
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+                if viewModel.isKeyboardVisible {
+                    viewModel.isKeyboardVisible = false
+                    viewModel.settings.oneFingerScrollBarEnabled = true
+                } else {
+                    viewModel.settings.oneFingerScrollBarEnabled.toggle()
+                }
+            }
+        } label: {
+            Image(systemName: "arrow.up.and.down")
+                .font(.system(size: isCompactLandscape ? 16 : 18, weight: .semibold))
+                .foregroundStyle(
+                    isActivelyShown
+                    ? Color.white
+                    : (isEnabled ? Color.accentColor : Color.primary)
+                )
+                .frame(width: isCompactLandscape ? 48 : 50, height: buttonHeight)
+                .background(
+                    isActivelyShown
+                    ? AnyShapeStyle(Color.accentColor)
+                    : AnyShapeStyle(Color(.secondarySystemBackground)),
+                    in: RoundedRectangle(cornerRadius: isCompactLandscape ? 12 : 14, style: .continuous)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: isCompactLandscape ? 12 : 14, style: .continuous)
+                        .stroke(
+                            isEnabled && viewModel.isKeyboardVisible
+                            ? Color.accentColor.opacity(0.5)
+                            : Color.primary.opacity(0.08),
+                            lineWidth: 1
+                        )
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isActivelyShown ? "Hide One-Finger Scroll Bar" : "Show One-Finger Scroll Bar")
     }
 
     private var buttonHeight: CGFloat {
