@@ -134,6 +134,9 @@ public final class PocketPointerViewModel {
                 client.sendMouseMove(deltaX: dx, deltaY: dy)
 
             case .click(let button):
+                // While a physical mouse button is held (e.g., dragging to select text), ignore
+                // accidental trackpad taps so lifting/re-touching the dragging finger never drops the drag.
+                guard !isAnyMouseButtonHeld else { continue }
                 client.sendMouseButton(button, action: .click)
                 if button == .right {
                     haptics.rightClick(enabled: settings.trackpadHapticsEnabled)
@@ -192,6 +195,10 @@ public final class PocketPointerViewModel {
         guard isButtonHeld(button) else { return }
         setHeldState(button, held: false)
         client.sendMouseButton(button, action: .up)
+    }
+
+    public var isAnyMouseButtonHeld: Bool {
+        isLeftButtonHeld || isRightButtonHeld || isMiddleButtonHeld
     }
 
     public func releaseAnyHeldButtons() {

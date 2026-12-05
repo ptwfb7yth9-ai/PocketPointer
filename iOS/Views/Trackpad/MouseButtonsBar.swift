@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct MouseButtonsBar: View {
     @Bindable var viewModel: PocketPointerViewModel
@@ -130,14 +131,14 @@ struct MouseButtonsBar: View {
 }
 
 /// Mouse button supporting both instant taps and sustained press-and-hold (for drag-and-drop).
+/// Uses a native UIKit touch overlay with `isExclusiveTouch = false` so users can hold a mouse
+/// button with one finger while simultaneously moving/dragging on the trackpad with another.
 private struct HoldableMouseButton: View {
     let title: String
     let isHeld: Bool
     let height: CGFloat
     let onDown: () -> Void
     let onUp: () -> Void
-
-    @State private var isPressed = false
 
     var body: some View {
         Text(title)
@@ -156,22 +157,77 @@ private struct HoldableMouseButton: View {
                 RoundedRectangle(cornerRadius: height <= 44 ? 12 : 14, style: .continuous)
                     .stroke(isHeld ? Color.accentColor : Color.primary.opacity(0.08), lineWidth: 1)
             )
+            .overlay(
+                HoldableButtonTouchOverlay(onDown: onDown, onUp: onUp)
+                    .clipShape(RoundedRectangle(cornerRadius: height <= 44 ? 12 : 14, style: .continuous))
+            )
             .scaleEffect(isHeld ? 0.985 : 1.0)
             .animation(.easeOut(duration: 0.08), value: isHeld)
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { _ in
-                        if !isPressed {
-                            isPressed = true
-                            onDown()
-                        }
-                    }
-                    .onEnded { _ in
-                        if isPressed {
-                            isPressed = false
-                            onUp()
-                        }
-                    }
-            )
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(title)
+    }
+}
+
+private struct HoldableButtonTouchOverlay: UIViewRepresentable {
+    let onDown: () -> Void
+    let onUp: () -> Void
+
+    func makeUIView(context: Context) -> HoldableButtonUIView {
+        let view = HoldableButtonUIView()
+        view.onDown = onDown
+        view.onUp = onUp
+        return view
+    }
+
+    func updateUIView(_ uiView: HoldableButtonUIView, context: Context) {
+        uiView.onDown = onDown
+        uiView.onUp = onUp
+    }
+
+    static func dismantleUIView(_ uiView: HoldableButtonUIView, coordinator: ()) {
+        uiView.releaseIfPressed()
+    }
+}
+
+final class HoldableButtonUIView: UIView {
+    var onDown: (() -> Void)?
+    var onUp: (() -> Void)?
+
+    private var activeTouch: UITouch?
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .clear
+        isMultipleTouchEnabled = false
+        isExclusiveTouch = false
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    func releaseIfPressed() {
+        guard activeTouch != nil else { return }
+        activeTouch = nil
+        onUp?()
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard activeTouch == nil, let touch = touches.first else { return }
+        activeTouch = touch
+        onDown?()
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let tracked = activeTouch, touches.contains(tracked) else { return }
+        activeTouch = nil
+        onUp?()
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let tracked = activeTouch, touches.contains(tracked) else { return }
+        activeTouch = nil
+        onUp?()
     }
 }

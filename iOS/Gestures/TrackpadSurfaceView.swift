@@ -37,7 +37,8 @@ final class MultiTouchTrackpadUIView: UIView {
         self.engine = TrackpadGestureEngine(configuration: configuration)
         super.init(frame: .zero)
         isMultipleTouchEnabled = true
-        isExclusiveTouch = true
+        // Must remain false so users can hold Left/Right Click with one finger while dragging on the trackpad with another.
+        isExclusiveTouch = false
         backgroundColor = .clear
         clipsToBounds = true
     }

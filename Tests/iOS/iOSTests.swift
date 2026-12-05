@@ -192,4 +192,28 @@ final class SettingsAndCoalescerTests: XCTestCase {
             }
         }
     }
+
+    func testSimultaneousTouchViewsDoNotBlockEachOther() {
+        let trackpad = MultiTouchTrackpadUIView(configuration: TrackpadGestureConfiguration())
+        let button = HoldableButtonUIView(frame: .zero)
+        let scrollStrip = EdgeScrollUIView(frame: .zero)
+
+        XCTAssertTrue(trackpad.isMultipleTouchEnabled)
+        XCTAssertFalse(trackpad.isExclusiveTouch, "Trackpad must allow simultaneous touches on mouse buttons")
+        XCTAssertFalse(button.isExclusiveTouch, "Mouse buttons must allow simultaneous touches on trackpad")
+        XCTAssertFalse(scrollStrip.isExclusiveTouch, "Scroll strip must not block sibling touch views")
+
+        let suiteName = "com.pocketpointer.tests.drag.\(UUID().uuidString)"
+        guard let defaults = UserDefaults(suiteName: suiteName) else {
+            return XCTFail("Unable to create test UserDefaults suite")
+        }
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let viewModel = PocketPointerViewModel(settings: AppSettings(defaults: defaults))
+        XCTAssertFalse(viewModel.isAnyMouseButtonHeld)
+        viewModel.mouseButtonDown(.left)
+        XCTAssertTrue(viewModel.isAnyMouseButtonHeld)
+        viewModel.mouseButtonUp(.left)
+        XCTAssertFalse(viewModel.isAnyMouseButtonHeld)
+    }
 }

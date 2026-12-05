@@ -138,7 +138,7 @@ private struct EdgeScrollTouchSurface: UIViewRepresentable {
         let view = EdgeScrollUIView()
         view.backgroundColor = .clear
         view.isMultipleTouchEnabled = false
-        view.isExclusiveTouch = true
+        view.isExclusiveTouch = false
         view.update(
             sensitivity: sensitivity,
             naturalScrolling: naturalScrolling,
